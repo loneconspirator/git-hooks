@@ -1,0 +1,9 @@
+#!/bin/sh
+# Global fsmonitor-watchman hook
+
+# Add your global hook logic here
+
+# Check for and run repo-specific hook
+if [ -x .git/hooks/fsmonitor-watchman ]; then
+    .git/hooks/fsmonitor-watchman "$@"
+fi

@@ -1,0 +1,9 @@
+#!/bin/sh
+# Global sendemail-validate hook
+
+# Add your global hook logic here
+
+# Check for and run repo-specific hook
+if [ -x .git/hooks/sendemail-validate ]; then
+    .git/hooks/sendemail-validate "$@"
+fi

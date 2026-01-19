@@ -1,0 +1,9 @@
+#!/bin/sh
+# Global prepare-commit-msg hook
+
+# Add your global hook logic here
+
+# Check for and run repo-specific hook
+if [ -x .git/hooks/prepare-commit-msg ]; then
+    .git/hooks/prepare-commit-msg "$@"
+fi

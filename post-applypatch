@@ -1,0 +1,9 @@
+#!/bin/sh
+# Global post-applypatch hook
+
+# Add your global hook logic here
+
+# Check for and run repo-specific hook
+if [ -x .git/hooks/post-applypatch ]; then
+    .git/hooks/post-applypatch "$@"
+fi

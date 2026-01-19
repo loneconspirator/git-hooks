@@ -1,0 +1,9 @@
+#!/bin/sh
+# Global proc-receive hook
+
+# Add your global hook logic here
+
+# Check for and run repo-specific hook
+if [ -x .git/hooks/proc-receive ]; then
+    .git/hooks/proc-receive "$@"
+fi

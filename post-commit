@@ -1,0 +1,9 @@
+#!/bin/sh
+# Global post-commit hook
+
+# Add your global hook logic here
+
+# Check for and run repo-specific hook
+if [ -x .git/hooks/post-commit ]; then
+    .git/hooks/post-commit "$@"
+fi

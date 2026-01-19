@@ -1,0 +1,9 @@
+#!/bin/sh
+# Global pre-receive hook
+
+# Add your global hook logic here
+
+# Check for and run repo-specific hook
+if [ -x .git/hooks/pre-receive ]; then
+    .git/hooks/pre-receive "$@"
+fi

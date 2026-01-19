@@ -1,0 +1,9 @@
+#!/bin/sh
+# Global reference-transaction hook
+
+# Add your global hook logic here
+
+# Check for and run repo-specific hook
+if [ -x .git/hooks/reference-transaction ]; then
+    .git/hooks/reference-transaction "$@"
+fi

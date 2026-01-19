@@ -1,0 +1,9 @@
+#!/bin/sh
+# Global pre-merge-commit hook
+
+# Add your global hook logic here
+
+# Check for and run repo-specific hook
+if [ -x .git/hooks/pre-merge-commit ]; then
+    .git/hooks/pre-merge-commit "$@"
+fi
