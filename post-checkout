@@ -2,6 +2,8 @@
 # Global post-checkout hook
 
 # Add your global hook logic here
+HOOKS_DIR="$(cd "$(dirname "$0")" && pwd)"
+"$HOOKS_DIR/update-deps.sh"
 
 # Check for and run repo-specific hook
 if [ -x .git/hooks/post-checkout ]; then
