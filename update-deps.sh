@@ -2,7 +2,18 @@
 # Automatically install dependencies when lock files change
 # Tracks seen hashes to avoid redundant installs when switching between branches
 
-HASH_DIR=".git/.dependency-hashes"
+# Find the main git directory (handles both regular repos and worktrees)
+if [ -f .git ]; then
+    # Worktree: .git is a file pointing to the actual git dir
+    GIT_DIR=$(cat .git | sed 's/^gitdir: //')
+    # Get the common dir (main repo's .git)
+    MAIN_GIT_DIR=$(cd "$GIT_DIR" && git rev-parse --git-common-dir)
+else
+    # Regular repo: .git is the directory
+    MAIN_GIT_DIR=".git"
+fi
+
+HASH_DIR="$MAIN_GIT_DIR/.dependency-hashes"
 
 # Check and update bundler dependencies
 check_bundler() {
